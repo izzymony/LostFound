@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LostFound - Browse Items</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            border: "hsl(var(--border))",
+            background: "hsl(var(--background))",
+            foreground: "hsl(var(--foreground))",
+            primary: {
+              DEFAULT: "hsl(var(--primary))",
+              foreground: "hsl(var(--primary-foreground))",
+            },
+            accent: {
+              DEFAULT: "hsl(var(--accent))",
+              foreground: "hsl(var(--accent-foreground))",
+            },
+            muted: {
+              DEFAULT: "hsl(var(--muted))",
+              foreground: "hsl(var(--muted-foreground))",
+            },
+            card: {
+              DEFAULT: "hsl(var(--card))",
+              foreground: "hsl(var(--card-foreground))",
+            },
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    :root {
+      --background: 210 40% 98%;
+      --foreground: 222.2 84% 4.9%;
+      --card: 0 0% 100%;
+      --card-foreground: 222.2 84% 4.9%;
+      --primary: 221.2 83.2% 53.3%;
+      --primary-foreground: 210 40% 98%;
+      --accent: 210 40% 96.1%;
+      --accent-foreground: 222.2 47.4% 11.2%;
+      --muted: 210 40% 96.1%;
+      --muted-foreground: 215.4 16.3% 46.9%;
+      --border: 214.3 31.8% 91.4%;
+      --radius: 0.75rem;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-background text-foreground antialiased min-h-screen flex flex-col">
+  <header
+    class="sticky top-0 z-40 w-full border-b border-white/20 bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2 group">
+          <div class="rounded-lg bg-primary p-2 transition-transform group-hover:scale-105">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="h-5 w-5 text-primary-foreground">
+              <path
+                d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+            </svg>
+          </div>
+          <span class="text-xl font-bold tracking-tight text-foreground">LostFound</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="text-sm font-medium text-foreground hover:text-primary transition-colors">
+            Browse Items
+          </a>
+          <a href="post.html" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+            Post Item
+          </a>
+          <!-- <a href="#" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+            Messages
+          </a> -->
+        </nav>
+
+        <a href="post.html"
+          class="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 transition-all hover:shadow-md gap-2 active:scale-95">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+            <path d="M5 12h14" />
+            <path d="M12 5v14" />
+          </svg>
+          Post Lost Item
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="py-12 md:py-16 lg:py-20 px-4 text-center bg-gradient-to-b from-background to-white">
+      <div class="mx-auto max-w-3xl">
+        <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl text-foreground mb-6">
+          Find what you've lost, <br class="hidden sm:block" />
+          <span class="text-primary">return what you've found.</span>
+        </h1>
+        <p class="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
+          Connect with your community to reunite lost items with their owners. Simple, fast, and effective.
+        </p>
+
+        <!-- Search/Filter Placeholder (functionality can be added later) -->
+        <div class="relative max-w-md mx-auto">
+          <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+            <svg class="w-5 h-5 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+          <input type="text" id="search-input"
+            class="block w-full p-4 pl-10 text-sm border border-gray-200 rounded-full bg-white shadow-sm focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+            placeholder="Search for items, locations, or categories...">
+          <button
+            class="text-white absolute right-2.5 bottom-2.5 bg-primary hover:bg-primary/90 focus:ring-4 focus:outline-none focus:ring-primary/30 font-medium rounded-full text-sm px-4 py-2 transition-all">Search</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Items Grid -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl font-bold tracking-tight">Recent Posts</h2>
+        <div class="flex gap-2">
+          <!-- Potential filter buttons -->
+          <button
+            class="px-3 py-1 text-sm font-medium rounded-full bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 transition-colors">All</button>
+          <button
+            class="px-3 py-1 text-sm font-medium rounded-full bg-transparent hover:bg-white/50 text-muted-foreground transition-colors">Lost</button>
+          <button
+            class="px-3 py-1 text-sm font-medium rounded-full bg-transparent hover:bg-white/50 text-muted-foreground transition-colors">Found</button>
+        </div>
+      </div>
+
+      <div id="items-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div id="empty-state" class="hidden text-center py-20">
+        <div class="bg-gray-50 rounded-full h-20 w-20 flex items-center justify-center mx-auto mb-4">
+          <svg class="h-10 w-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4">
+            </path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-medium text-gray-900">No items found</h3>
+        <p class="mt-1 text-gray-500">Be the first to post a lost or found item.</p>
+        <div class="mt-6">
+          <a href="post.html"
+            class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary hover:bg-primary/90">
+            Post an Item
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-gray-100 py-12 mt-12 text-center text-sm text-muted-foreground">
+    <p>&copy; 2024 LostFound. Helping communities reconnect.</p>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+
+</html>
